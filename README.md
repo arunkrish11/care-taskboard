@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Care Taskboard (Next.js)
 
-## Getting Started
+A responsive taskboard for managing patient care tasks in a dialysis center. Focused on clean UI, state management, and handling unreliable APIs.
 
-First, run the development server:
+---
+
+## Tech Stack
+
+- Next.js (React + TypeScript)
+- Tailwind CSS
+- React Query
+- Next.js API Routes (mock backend)
+
+---
+
+## Features
+
+- Taskboard view (patients × task status)
+- Filter by role and time
+- Create and update tasks
+- Optimistic UI updates
+- Responsive design
+- Error handling with retries and rollback
+
+---
+
+## Architecture
+
+UI → React Query → API Routes → Mock Data
+
+- UI handles interactions  
+- React Query manages server state  
+- API routes simulate backend  
+
+---
+
+## Data Model
+
+**Patient**
+- id, name, age  
+
+**Task**
+- id, title  
+- status (todo | in-progress | completed)  
+- role (nurse | dietician | social_worker)  
+- dueDate  
+- patientId  
+
+---
+
+## Key Decisions
+
+- Used Next.js for structure and built-in API routes  
+- Used React Query for server-state handling  
+- Avoided SSR as it’s not needed  
+
+---
+
+## Assumptions
+
+- Tasks belong to one patient  
+- Roles are predefined  
+- Backend may return incomplete data  
+
+---
+
+## Failure Handling
+
+- Retry on network errors  
+- Rollback on failed optimistic updates  
+- Fallback UI for missing data  
+- Loading states for slow responses  
+
+---
+
+## Setup
 
 ```bash
+git clone https://github.com/your-username/care-taskboard.git
+cd care-taskboard
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+/app        → pages & API routes  
+/components → UI components  
+/lib        → API & utilities  
+/types      → TypeScript types  
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Tests
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Optimistic update logic  
+- Error rollback handling  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## AI Usage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Used for structure and debugging  
+- Reviewed and simplified manually  
+- Avoided over-engineered solutions  
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Author
+
+Arun krishnan K
